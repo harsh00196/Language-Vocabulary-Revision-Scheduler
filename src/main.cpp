@@ -1,7 +1,4 @@
 // Language Vocabulary Revision Scheduler - CA1 + CA2 + CA3
-// CA3 concepts: inheritance, function overriding, runtime polymorphism,
-// virtual destructor, operator overloading, type conversion,
-// dynamic memory allocation, and delete functionality.
 
 #include <iostream>
 #include <fstream>
@@ -52,7 +49,7 @@ public:
 
     // Parameterized constructor
     Vocabulary(int id, const string& w, const string& m,
-               const string& lang, const string& sentence) {
+            const string& lang, const string& sentence) {
         setDetails(id, w, m, lang, sentence);
     }
 
@@ -98,10 +95,10 @@ public:
 
     bool isValid() const {
         return vocabularyId > 0 &&
-               !isBlank(word) && !isBlank(meaning) &&
-               !isBlank(language) && !isBlank(exampleSentence) &&
-               word.length() < 100 && meaning.length() < 250 &&
-               language.length() < 60 && exampleSentence.length() < 250;
+            !isBlank(word) && !isBlank(meaning) &&
+            !isBlank(language) && !isBlank(exampleSentence) &&
+            word.length() < 100 && meaning.length() < 250 &&
+            language.length() < 60 && exampleSentence.length() < 250;
     }
 
     void makeFileRecord(VocabularyFileRecord& record) const {
@@ -259,8 +256,8 @@ void loadRecords(Vocabulary records[]) {
         }
 
         records[count].setDetails(fileRecord.id, fileRecord.word,
-                                  fileRecord.meaning, fileRecord.language,
-                                  fileRecord.exampleSentence);
+                                fileRecord.meaning, fileRecord.language,
+                                fileRecord.exampleSentence);
         count++;
     }
 
@@ -281,11 +278,11 @@ bool idExists(Vocabulary records[], int id) {
 }
 
 bool validTextLengths(const string& word, const string& meaning,
-                      const string& language, const string& sentence) {
+                    const string& language, const string& sentence) {
     return !isBlank(word) && !isBlank(meaning) &&
-           !isBlank(language) && !isBlank(sentence) &&
-           word.length() < 100 && meaning.length() < 250 &&
-           language.length() < 60 && sentence.length() < 250;
+        !isBlank(language) && !isBlank(sentence) &&
+        word.length() < 100 && meaning.length() < 250 &&
+        language.length() < 60 && sentence.length() < 250;
 }
 
 // Add a record using dynamic memory allocation and inheritance.
@@ -406,7 +403,7 @@ int searchRecord(int id, VocabularyFileRecord& foundRecord) {
     VocabularyFileRecord currentRecord{};
 
     while (file.read(reinterpret_cast<char*>(&currentRecord),
-                     sizeof(currentRecord))) {
+                    sizeof(currentRecord))) {
         if (currentRecord.id == id) {
             foundRecord = currentRecord;
             return position;
@@ -438,7 +435,7 @@ void searchVocabulary() {
     }
 
     Vocabulary result(foundRecord.id, foundRecord.word, foundRecord.meaning,
-                      foundRecord.language, foundRecord.exampleSentence);
+                    foundRecord.language, foundRecord.exampleSentence);
 
     // Uses the type-conversion operator.
     int convertedId = result;
@@ -498,7 +495,7 @@ void updateVocabulary(Vocabulary records[]) {
     }
 
     file.seekp(static_cast<streamoff>(position) *
-               static_cast<streamoff>(sizeof(VocabularyFileRecord)), ios::beg);
+            static_cast<streamoff>(sizeof(VocabularyFileRecord)), ios::beg);
     file.write(reinterpret_cast<char*>(&newFileRecord), sizeof(newFileRecord));
     file.close();
 
@@ -571,10 +568,10 @@ void deleteVocabulary(Vocabulary records[]) {
     bool writeError = false;
 
     while (inputFile.read(reinterpret_cast<char*>(&currentRecord),
-                          sizeof(currentRecord))) {
+                        sizeof(currentRecord))) {
         if (currentRecord.id != id) {
             tempFile.write(reinterpret_cast<char*>(&currentRecord),
-                           sizeof(currentRecord));
+                        sizeof(currentRecord));
             if (!tempFile) {
                 writeError = true;
                 break;
@@ -662,7 +659,7 @@ void compareVocabulary(Vocabulary records[]) {
 
     if (first < second) {
         cout << '"' << first << "\" comes before \"" << second
-             << "\" alphabetically by word.\n";
+            << "\" alphabetically by word.\n";
     } else {
         cout << "The first word does not come before the second alphabetically.\n";
     }
